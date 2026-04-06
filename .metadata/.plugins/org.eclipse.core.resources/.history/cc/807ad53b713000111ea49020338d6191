@@ -1,0 +1,32 @@
+package com.TestCases;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.BaseClass.BaseTest;
+import com.PagesPOM.CheckoutPage;
+import com.PagesPOM.LoginPage;
+import com.PagesPOM.ProductPage;
+
+public class CheckoutTests extends BaseTest {
+  @Test
+  public void TC07_PlaceOrder()  {
+	  
+	  LoginPage login = new LoginPage(driver);
+	  login.validCred();
+	  
+	  ProductPage addSingleItem = new ProductPage(driver);	  
+	  addSingleItem.AddItem();	
+	  
+	  CheckoutPage checkout = new CheckoutPage(driver);
+	  checkout.Checkoutbtn();
+	  
+	  
+	  checkout.EnterName("Naveen","Pargi");
+	  checkout.Details("INDIA","RAJASTHAN","313002");
+	  checkout.PlaceOrder();
+	  System.out.println(driver.getCurrentUrl());
+	 // Assert.assertTrue(driver.getCurrentUrl().contains("confirmation"));
+
+  }
+}

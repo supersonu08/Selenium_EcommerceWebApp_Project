@@ -1,0 +1,30 @@
+package com.PagesPOM;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class ProductPage {
+	
+	WebDriver driver;
+//CONSTRUCTOR	
+	public ProductPage(WebDriver driver)
+	{
+		this.driver=driver;
+		PageFactory.initElements(driver, this);
+	}
+	
+//LOCATORS
+@FindBy(xpath="(//div[@class='shelf-item__buy-btn'])[3]")
+private WebElement additem3;
+
+
+
+//ACTIONS
+public void AddItem() {
+	
+	additem3.click();
+	
+}
+}

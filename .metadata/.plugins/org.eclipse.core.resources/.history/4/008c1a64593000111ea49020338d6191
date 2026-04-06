@@ -1,0 +1,32 @@
+package com.TestCases;
+
+import org.testng.annotations.Test;
+
+import com.BaseClass.BaseTest;
+import com.PagesPOM.LoginPage;
+
+public class LoginTest extends BaseTest {
+		
+  @Test
+  public void validLoginTest() {
+	  
+	 LoginPage loginpage = new LoginPage(driver);
+	 loginpage.validCred();	  	  
+  }
+  
+  @Test
+  public void invalidLoginTest() {
+	  
+	 LoginPage loginpage = new LoginPage(driver);
+	 loginpage.invalidCred();	  	  
+  }
+ 
+  @Test
+  public void emptyLoginTest() {
+	  
+	 LoginPage loginpage = new LoginPage(driver);
+	 loginpage.emptyCred();	  	  
+  }
+  
+  
+}

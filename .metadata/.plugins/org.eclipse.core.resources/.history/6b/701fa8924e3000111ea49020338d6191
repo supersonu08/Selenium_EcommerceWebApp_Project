@@ -1,0 +1,11 @@
+package com.PagesPOM;
+
+import com.BaseClass.BaseTest;
+
+public class LoginPage extends BaseTest {
+	
+	
+	
+	
+
+}

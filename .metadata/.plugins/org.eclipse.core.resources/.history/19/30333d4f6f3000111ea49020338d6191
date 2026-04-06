@@ -1,0 +1,29 @@
+package com.PagesPOM;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class CheckoutPage {
+	
+  WebDriver driver;
+  
+//CONSTRUCTOR	
+	public CheckoutPage(WebDriver driver)
+	{
+		this.driver=driver;
+		PageFactory.initElements(driver, this);
+	}
+	
+//LOCATORS
+@FindBy(xpath ="//div[@class='buy-btn']")
+private WebElement Checkoutbtn;
+
+//ACTIONS	
+public void Checkoutbtn() {
+	
+	Checkoutbtn.click();
+}
+	
+}

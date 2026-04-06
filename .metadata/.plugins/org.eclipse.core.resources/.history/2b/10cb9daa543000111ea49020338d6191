@@ -1,0 +1,40 @@
+package com.PagesPOM;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import com.BaseClass.BaseTest;
+
+public class LoginPage extends BaseTest {
+	
+	WebDriver driver;
+	
+//CONSTRUCTOR	
+public LoginPage(WebDriver driver) {
+	
+	this.driver = driver;
+    PageFactory.initElements(driver, this);
+}
+
+//LOCATORS
+@FindBy(xpath ="//*[@id=\"username\"]/div/div[2]/div/svg")	
+private WebElement usdropdown;
+
+@FindBy(xpath ="")	
+private WebElement Username;
+	
+	
+
+
+
+//ACTIONS
+public void enterUserName() {
+	
+	usdropdown.click();
+	Username.click();;
+	
+}
+
+}

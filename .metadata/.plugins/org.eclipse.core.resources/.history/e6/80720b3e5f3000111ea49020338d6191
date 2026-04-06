@@ -1,0 +1,43 @@
+package com.TestCases;
+
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+import com.BaseClass.BaseTest;
+import com.PagesPOM.LoginPage;
+
+public class LoginTests extends BaseTest {
+		
+  @Test
+  public void TC01_validLoginTest() {
+	  
+	 LoginPage loginpage = new LoginPage(driver);
+	 loginpage.validCred();
+	 
+	 String url =driver.getCurrentUrl();
+	 Assert.assertTrue(url.contains("signin"));
+  }
+  
+  @Test
+  public void TC02_invalidLoginTest() {
+	  
+	 LoginPage loginpage = new LoginPage(driver);
+	 loginpage.invalidCred();
+	 
+	 String url =driver.getCurrentUrl();
+	 Assert.assertFalse(url.contains("signin"));
+	 
+  }
+ 
+  @Test
+  public void TC03_emptyLoginTest() {
+	  
+	 LoginPage loginpage = new LoginPage(driver);
+	 loginpage.emptyCred();
+     
+	 Assert.assertTrue(loginpage.errormessage().contains("Invalid"));
+	 	 
+  }
+  
+  
+}

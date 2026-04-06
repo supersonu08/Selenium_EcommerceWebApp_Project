@@ -1,0 +1,50 @@
+package com.PagesPOM;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+public class LoginPage  {
+	
+	WebDriver driver;
+	
+//CONSTRUCTOR	
+public LoginPage(WebDriver driver) {
+	
+	this.driver = driver;
+    PageFactory.initElements(driver, this);
+}
+
+//LOCATORS
+
+@FindBy(xpath ="//*[@id=\"signin\"]")	
+private WebElement Signup;
+
+@FindBy(id ="username")	
+private WebElement usdropdown;
+
+@FindBy(xpath ="//div[text()='demouser']")	
+private WebElement Username;
+
+@FindBy(id ="password")	
+private WebElement pwdropdown;
+
+@FindBy(xpath ="//div[text()='testingisfun99']")	
+private WebElement Password;
+	
+
+
+
+//ACTIONS
+public void enterUserName() {
+	
+	Signup.click();
+	usdropdown.click();
+	Username.click();
+	
+	
+	
+}
+
+}

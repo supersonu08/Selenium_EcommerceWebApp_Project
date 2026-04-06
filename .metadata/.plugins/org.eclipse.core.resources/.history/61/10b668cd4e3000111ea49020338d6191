@@ -1,0 +1,13 @@
+package com.TestCases;
+
+import org.testng.annotations.Test;
+
+import com.PagesPOM.LoginPage;
+
+public class Login  {
+  @Test
+  public void login() {
+	  
+	  
+  }
+}
